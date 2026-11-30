@@ -7,12 +7,14 @@ export function initLocation() {
   if (!location || !cityBtn || !sublist) return;
 
   const toggleMenu = (show) => {
-    if (show) {
-      cityBtn.classList.add('location__city--active');
-    } else {
-      cityBtn.classList.remove('location__city--active');
-    }
+    cityBtn.classList.toggle('location__city--active', show);
+    cityBtn.setAttribute('aria-expanded', String(show));
+    sublist.setAttribute('aria-hidden', String(!show));
   };
+
+  cityBtn.setAttribute('aria-expanded', 'false');
+  cityBtn.setAttribute('aria-haspopup', 'listbox');
+  sublist.setAttribute('aria-hidden', 'true');
 
   cityBtn.addEventListener('click', (e) => {
     e.stopPropagation();

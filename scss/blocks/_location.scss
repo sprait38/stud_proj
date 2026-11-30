@@ -22,6 +22,8 @@
         opacity: 1;
         transform: translateY(0);
         pointer-events: all;
+        visibility: visible;
+        transition: opacity $transition, transform $transition, visibility 0s linear 0s;
       }
     }
   }
@@ -43,7 +45,8 @@
     transform: translateY(-20px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity $transition, transform $transition;
+    visibility: hidden;
+    transition: opacity $transition, transform $transition, visibility 0s linear 0.3s;
   }
 
   &__sublink {

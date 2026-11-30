@@ -26,6 +26,12 @@
     margin: 0 40px 0 0;
   }
 
+  &__catalog-icon {
+    height: 24px;
+    width: 24px;
+    flex-shrink: 0;
+  }
+
   &__catalog-text {
     font-size: 14px;
     line-height: 19.6px;

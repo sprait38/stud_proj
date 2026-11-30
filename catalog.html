@@ -19,8 +19,8 @@
           <use xlink:href="images/sprite.svg#icon-logo"></use>
         </svg>
       </a>
-      <button class="header__catalog-btn" type="button">
-        <svg class="header__logo" width="24" height="24" aria-hidden="true">
+      <button class="header__catalog-btn" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть каталог товаров">
+        <svg class="header__catalog-icon" width="24" height="24" aria-hidden="true">
           <use xlink:href="images/sprite.svg#icon-menu"></use>
         </svg>
         <span class="header__catalog-text">Каталог</span>
@@ -54,16 +54,16 @@
       <!-- User list -->
       <ul class="header__user-list">
         <li class="header__user-item">
-          <button class="header__user-btn" type="button">
+          <button class="header__user-btn" type="button" aria-expanded="false" aria-controls="basket-panel">
             <span class="header__user-text">Корзина</span>
             <svg class="header__user-icon" width="24" height="24" aria-hidden="true">
               <use xlink:href="images/sprite.svg#icon-basket"></use>
             </svg>
-            <span class="header__user-count">2</span>
+            <span class="header__user-count">0</span>
           </button>
 
           <!-- Basket -->
-          <div class="header__basket basket">
+          <div class="header__basket basket" id="basket-panel">
             <ul class="basket__list">
               <!--
               <li class="basket__item">
@@ -122,7 +122,7 @@
     </div>
 
     <!-- Catalog -->
-    <div class="header__catalog main-menu">
+    <div class="header__catalog main-menu" id="main-menu" aria-hidden="true">
       <div class="main-menu__wrapper">
         <div class="main-menu__heading">
           <h2 class="main-menu__title">Категории товаров</h2>
@@ -164,10 +164,10 @@
             <a class="main-menu__link" href="#">Лампочки</a>
           </li>
           <li class="main-menu__item">
-            <a class="main-menu__link" href="#">Светодиоидная подсветка</a>
+            <a class="main-menu__link" href="#">Светодиодная подсветка</a>
           </li>
           <li class="main-menu__item">
-            <a class="main-menu__link" href="#">Предметы инерьера</a>
+            <a class="main-menu__link" href="#">Предметы интерьера</a>
           </li>
           <li class="main-menu__item">
             <a class="main-menu__link" href="#">Электротовары</a>
@@ -315,7 +315,7 @@
         <div class="catalog__products">
           <div class="catalog__sort">
             <p class="catalog__sort-text">Сортировать по:</p>
-            <select class="catalog__sort-select" name="sort">
+            <select class="catalog__sort-select" name="sort" aria-label="Сортировка товара">
               <option value="price-min">Сначала дешёвые</option>
               <option value="price-max">Сначала дорогие</option>
               <option value="rating-max">Сначала популярные</option>
@@ -328,7 +328,7 @@
                   <img class="product-card__img" src="images/item-1.png" height="436" width="290"
                        alt="Изображение товара">
                   <div class="product-card__more">
-                    <a href="#" class="product-card__link btn btn--icon">
+                    <a href="#" class="product-card__link btn btn--icon add-to-cart" data-id="1">
                       <span class="btn__text">В корзину</span>
                       <svg width="24" height="24" aria-hidden="true">
                         <use xlink:href="images/sprite.svg#icon-basket"></use>
@@ -350,7 +350,7 @@
                   <span class="product-card__price-add">₽</span>
                 </span>
                   <div class="product-card__tooltip tooltip">
-                    <button class="tooltip__btn" aria-label="Показать подсказку">
+                    <button class="tooltip__btn" type="button" aria-label="Показать подсказку">
                       <svg class="tooltip__icon" width="5" height="10" aria-hidden="true">
                         <use xlink:href="images/sprite.svg#icon-i"></use>
                       </svg>
@@ -376,13 +376,13 @@
           </ul>
           <ol class="catalog__pagination">
             <li class="catalog__pagination-item">
-              <button class="catalog__pagination-link">1</button>
+              <button class="catalog__pagination-link" type="button">1</button>
             </li>
             <li class="catalog__pagination-item">
-              <button class="catalog__pagination-link">2</button>
+              <button class="catalog__pagination-link" type="button">2</button>
             </li>
             <li class="catalog__pagination-item">
-              <button class="catalog__pagination-link">3</button>
+              <button class="catalog__pagination-link" type="button">3</button>
             </li>
           </ol>
         </div>
@@ -398,12 +398,12 @@
 
         <!-- Навигация для слайдера -->
         <div class="day-products__navigation">
-          <button class="day-products__navigation-btn day-products__navigation-btn--prev" disabled type="button">
+              <button class="day-products__navigation-btn day-products__navigation-btn--prev" type="button" aria-label="Предыдущие товары" disabled>
             <svg width="41" height="9" aria-hidden="true">
               <use xlink:href="images/sprite.svg#icon-arrow-prev"></use>
             </svg>
           </button>
-          <button class="day-products__navigation-btn day-products__navigation-btn--next" type="button">
+          <button class="day-products__navigation-btn day-products__navigation-btn--next" type="button" aria-label="Следующие товары">
             <svg width="41" height="9" aria-hidden="true">
               <use xlink:href="images/sprite.svg#icon-arrow-next"></use>
             </svg>
@@ -442,7 +442,7 @@
                   <span class="product-card__price-add">₽</span>
                 </span>
                 <div class="product-card__tooltip tooltip">
-                  <button class="tooltip__btn" aria-label="Показать подсказку">
+                  <button class="tooltip__btn" type="button" aria-label="Показать подсказку">
                     <svg class="tooltip__icon" width="5" height="10" aria-hidden="true">
                       <use xlink:href="images/sprite.svg#icon-i"></use>
                     </svg>
@@ -480,7 +480,7 @@
       <div class="description__texts">
         <p>Накладные светильники можно установить на потолок, пол или стены в соответствии с дизайнерской концепцией. Сфера использования данных осветительных приборов широка. Их успешно применяют для освещения любых помещений: офисов, торговых и бизнес-центров, магазинов, интерьеров сегмента HoReCa и т.д.
         </p>
-        <p>На нашем сайте в каталоге представлен широкий выбор накладных светильников. В нем вы сможете найти световые приборы различной формы, цвета, размера, стиля и пр. Устанавливая нужные характеристики, нетрудно выбрать подходящую модель. Однако чтобы купить накладные светильники под конкретную задачу, удобнее связаться с менеджерам. Специалисты сделают профессиональный проект освещения, подберут оборудование и при необходимости организуют доставку. Мы реализуем варианты светильников накладных для декоративного, направленного или заливающего освещения. Предлагаются модели с различными источниками света, но максимальное количество вариантов – среди светодиодных светильников.</p>
+        <p>На нашем сайте в каталоге представлен широкий выбор накладных светильников. В нем вы сможете найти световые приборы различной формы, цвета, размера, стиля и пр. Устанавливая нужные характеристики, нетрудно выбрать подходящую модель. Однако чтобы купить накладные светильники под конкретную задачу, удобнее связаться с менеджерами. Специалисты сделают профессиональный проект освещения, подберут оборудование и при необходимости организуют доставку. Мы реализуем варианты светильников накладных для декоративного, направленного или заливающего освещения. Предлагаются модели с различными источниками света, но максимальное количество вариантов – среди светодиодных светильников.</p>
       </div>
     </div>
   </section>
@@ -579,17 +579,17 @@
         <form action="#" method="POST" class="questions__form">
           <div class="questions__inner">
             <div class="custom-input">
-              <label for="name" class="custon-input__label">Ваше имя</label>
-              <input type="text" class="custom-input__field" id="name" placeholder="Светлана">
+              <label for="name" class="custom-input__label">Ваше имя</label>
+              <input type="text" class="custom-input__field" id="name" name="name" placeholder="Светлана" autocomplete="name">
             </div>
             <div class="custom-input">
-              <label for="email" class="custon-input__label">Ваша почта</label>
-              <input type="email" class="custom-input__field" id="email" placeholder="example@example.com">
+              <label for="email" class="custom-input__label">Ваша почта</label>
+              <input type="email" class="custom-input__field" id="email" name="email" placeholder="example@example.com" autocomplete="email">
             </div>
             <button class="questions__btn btn btn--big" type="submit">Отправить заявку</button>
           </div>
           <div class="custom-checkbox">
-            <input class="visually-hidden custom-checkbox__field" id="agree" type="checkbox" name="pendant">
+            <input class="visually-hidden custom-checkbox__field" id="agree" type="checkbox" name="agree" value="yes">
             <label class="custom-checkbox__label" for="agree">
               <span class="custom-checkbox__name">Я согласен с политикой конфиденциальности</span>
               <svg class="custom-checkbox__icon" width="10" height="10" aria-hidden="true">
@@ -642,7 +642,7 @@
         </div>
       </div>
       <div class="footer__info">
-        <button class="footer__btn btn">Свяжитесь с нами</button>
+        <button class="footer__btn btn" type="button">Свяжитесь с нами</button>
         <ul class="footer__cards">
           <li class="footer__card">
             <svg class="footer__logo" width="44" height="15" aria-hidden="true">

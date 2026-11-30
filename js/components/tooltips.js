@@ -1,7 +1,11 @@
-export function initTooltips() {
+export function initTooltips(container) {
   if (typeof tippy === 'undefined') return;
 
-  document.querySelectorAll('.tooltip__btn').forEach((btn) => {
+  const root = typeof container === 'string' ? document.querySelector(container) : container || document;
+  root.querySelectorAll('.tooltip__btn').forEach((btn) => {
+    // Пропускаем уже инициализированные тултипы (например, из статического HTML)
+    if (btn._tippy) return;
+
     const tooltip = btn.closest('.tooltip');
     const content = tooltip?.querySelector('.tooltip__content');
     if (!content) return;
@@ -16,5 +20,4 @@ export function initTooltips() {
     });
   });
 }
-
 

@@ -7,7 +7,8 @@
   position: fixed;
   right: 0;
   top: 0;
-  transition: opacity $transition 0.3s;
+  visibility: hidden;
+  transition: opacity $transition 0.3s, visibility 0s linear 0.3s;
   z-index: 10;
 
   $root: &;
@@ -15,7 +16,8 @@
   &--active {
     opacity: 1;
     pointer-events: all;
-    transition: opacity $transition;
+    visibility: visible;
+    transition: opacity $transition, visibility 0s linear 0s;
 
     #{$root}__wrapper {
       transform: translateX(0);

@@ -14,6 +14,10 @@
     align-items: start;
   }
 
+  &__products {
+    min-width: 0;
+  }
+
   &__sort {
     display: flex;
     align-items: center;
@@ -42,6 +46,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 40px;
+  }
+
+  &__item {
+    min-width: 0;
   }
 
   &__pagination {
@@ -77,6 +85,17 @@
 
     &:not(:disabled) {
       color: $color-black;
+    }
+
+    &--active {
+      background-color: $color-granny-smith-apple;
+      border-radius: 6px;
+      color: $color-black;
+      pointer-events: none;
+
+      &:hover {
+        opacity: 1;
+      }
     }
   }
 }

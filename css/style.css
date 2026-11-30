@@ -1287,6 +1287,11 @@ button {
   gap: 10px;
   margin: 0 40px 0 0;
 }
+.header__catalog-icon {
+  height: 24px;
+  width: 24px;
+  flex-shrink: 0;
+}
 .header__catalog-text {
   font-size: 14px;
   line-height: 19.6px;
@@ -1380,6 +1385,8 @@ button {
   opacity: 1;
   transform: translateY(0);
   pointer-events: all;
+  visibility: visible;
+  transition: opacity ease-in 0.3s, transform ease-in 0.3s, visibility 0s linear 0s;
 }
 .location__sublist {
   background-color: #ffffff;
@@ -1398,7 +1405,8 @@ button {
   transform: translateY(-20px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity ease-in 0.3s, transform ease-in 0.3s;
+  visibility: hidden;
+  transition: opacity ease-in 0.3s, transform ease-in 0.3s, visibility 0s linear 0.3s;
 }
 .location__sublink {
   background-color: transparent;
@@ -1426,13 +1434,16 @@ button {
   opacity: 0;
   transform: translateY(-20px);
   pointer-events: none;
-  transition: opacity ease-in 0.3s, transform ease-in 0.3s;
+  visibility: hidden;
+  transition: opacity ease-in 0.3s, transform ease-in 0.3s, visibility 0s linear 0.3s;
   z-index: 10;
 }
 .basket--active {
   opacity: 1;
   transform: translateY(0);
   pointer-events: all;
+  visibility: visible;
+  transition: opacity ease-in 0.3s, transform ease-in 0.3s, visibility 0s linear 0s;
 }
 .basket__empty-block {
   text-align: center;
@@ -1455,6 +1466,17 @@ button {
   font-size: 14px;
   font-weight: 500;
   line-height: 16.8px;
+}
+.basket__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.8px;
+}
+.basket__price {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16.8px;
+  white-space: nowrap;
 }
 .basket__close {
   padding: 0;
@@ -1504,6 +1526,11 @@ button {
   padding: 0 15px 0 0;
   border-right: 1px solid #E9EBF0;
 }
+.breadcrumbs__item:last-child .breadcrumbs__link {
+  border-right: none;
+  padding: 0;
+  color: #000000;
+}
 
 .main-menu {
   bottom: 0;
@@ -1514,13 +1541,15 @@ button {
   position: fixed;
   right: 0;
   top: 0;
-  transition: opacity ease-in 0.3s 0.3s;
+  visibility: hidden;
+  transition: opacity ease-in 0.3s 0.3s, visibility 0s linear 0.3s;
   z-index: 10;
 }
 .main-menu--active {
   opacity: 1;
   pointer-events: all;
-  transition: opacity ease-in 0.3s;
+  visibility: visible;
+  transition: opacity ease-in 0.3s, visibility 0s linear 0s;
 }
 .main-menu--active .main-menu__wrapper {
   transform: translateX(0);
@@ -1605,6 +1634,9 @@ button {
   margin: 0 0 80px 0;
   align-items: start;
 }
+.catalog__products {
+  min-width: 0;
+}
 .catalog__sort {
   display: flex;
   align-items: center;
@@ -1630,6 +1662,9 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 40px;
+}
+.catalog__item {
+  min-width: 0;
 }
 .catalog__pagination {
   display: flex;
@@ -1661,6 +1696,15 @@ button {
 }
 .catalog__pagination-link:not(:disabled) {
   color: #000000;
+}
+.catalog__pagination-link--active {
+  background-color: #9BE198;
+  border-radius: 6px;
+  color: #000000;
+  pointer-events: none;
+}
+.catalog__pagination-link--active:hover {
+  opacity: 1;
 }
 
 .catalog-form {
@@ -1932,6 +1976,9 @@ button {
   font-size: 12px;
   font-weight: 400;
   line-height: 13.2px;
+}
+.tooltip__count {
+  font-weight: 600;
 }
 .tooltip__list {
   margin: 8px 0 0;
@@ -2304,6 +2351,7 @@ button {
   height: 100%;
   top: 0;
   left: 0;
+  z-index: 100;
 }
 .message__content {
   width: 400px;

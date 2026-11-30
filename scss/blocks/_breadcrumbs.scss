@@ -22,4 +22,11 @@
       border-right: 1px solid $color-solitude;
     }
   }
+
+  // У последнего пункта нет разделителя и он не является ссылкой-переходом
+  &__item:last-child &__link {
+    border-right: none;
+    padding: 0;
+    color: $color-black;
+  }
 }

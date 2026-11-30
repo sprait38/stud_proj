@@ -1,73 +1,70 @@
+// Ключи типов товаров должны совпадать со значениями чекбоксов в catalog.html
+const TYPE_KEYS = ['pendant', 'ceiling', 'overhead', 'point', 'nightlights'];
+
+const getForm = () => document.querySelector('.catalog-form');
+
+const hasKey = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+
 export function updateFilterCounts(products) {
-  const typeCounts = {
-    pendant: 0,
-    ceiling: 0,
-    overhead: 0,
-    point: 0,
-    nightlights: 0,
-  };
+  const typeCounts = Object.fromEntries(TYPE_KEYS.map((key) => [key, 0]));
   let inStockCount = 0;
 
   products.forEach((product) => {
-    product.type.forEach((t) => {
-      if (typeCounts.hasOwnProperty(t)) typeCounts[t]++;
+    (product.type || []).forEach((t) => {
+      if (hasKey(typeCounts, t)) typeCounts[t] += 1;
     });
 
-    const hasStock = Object.values(product.availability).some((count) => count > 0);
-    if (hasStock) inStockCount++;
+    const hasStock = Object.values(product.availability || {}).some((count) => count > 0);
+    if (hasStock) inStockCount += 1;
   });
 
-  document.querySelectorAll('.custom-checkbox').forEach((checkbox) => {
+  // Ищем чекбоксы только внутри формы фильтров, иначе захватывается
+  // одноимённый чекбокс согласия из блока .questions
+  getForm()?.querySelectorAll('.custom-checkbox').forEach((checkbox) => {
     const input = checkbox.querySelector('input');
-    if (input && typeCounts.hasOwnProperty(input.value)) {
-      const countSpan = checkbox.querySelector('.custom-checkbox__count');
-      if (countSpan) countSpan.textContent = typeCounts[input.value];
+    const countSpan = checkbox.querySelector('.custom-checkbox__count');
+    if (input && countSpan && hasKey(typeCounts, input.value)) {
+      countSpan.textContent = typeCounts[input.value];
     }
   });
 
-  // Сохраняем для дальнейшего использования (опционально)
-  window.__filterCounts = { typeCounts, inStockCount, total: products.length };
+  return { typeCounts, inStockCount, total: products.length };
 }
 
 export function filterProducts(products) {
-  const selectedTypes = [];
-  document.querySelectorAll('.custom-checkbox__field:checked').forEach((cb) => {
-    selectedTypes.push(cb.value);
-  });
+  const root = getForm();
+  if (!root) return [...products];
 
-  const statusRadio = document.querySelector('.custom-radio__field:checked');
+  const selectedTypes = [...root.querySelectorAll('.custom-checkbox__field:checked')].map((cb) => cb.value);
+
+  const statusRadio = root.querySelector('.custom-radio__field:checked');
   const status = statusRadio ? statusRadio.value : 'all-item';
 
   return products.filter((product) => {
-    const typeMatch = selectedTypes.length === 0 || product.type.some((t) => selectedTypes.includes(t));
+    const types = product.type || [];
+    const typeMatch = selectedTypes.length === 0 || types.some((t) => selectedTypes.includes(t));
+
     let stockMatch = true;
     if (status === 'instock') {
-      stockMatch = Object.values(product.availability).some((count) => count > 0);
+      stockMatch = Object.values(product.availability || {}).some((count) => count > 0);
     }
+
     return typeMatch && stockMatch;
   });
 }
 
-export function initFilters(products, onFilterChange) {
-  const form = document.querySelector('.catalog-form');
-  if (!form) return;
+export function initFilters(onFilterChange) {
+  const catalogForm = getForm();
+  if (!catalogForm || typeof onFilterChange !== 'function') return;
 
-  // Делаем функцию доступной глобально для main.js
-  window.filterProducts = filterProducts;
+  catalogForm.addEventListener('change', () => onFilterChange());
 
-  const handleChange = () => onFilterChange();
+  // Форма фильтров не должна перезагружать страницу
+  catalogForm.addEventListener('submit', (e) => e.preventDefault());
 
-  form.addEventListener('change', handleChange);
-  form.addEventListener('reset', () => setTimeout(() => onFilterChange(), 0));
-
-  const resetBtn = form.querySelector('.catalog-form__reset');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      form.reset();
-      const allRadio = document.getElementById('all-item');
-      if (allRadio) allRadio.checked = true;
-      onFilterChange();
-    });
-  }
+  // type="reset" штатно вызывает событие reset, а form.reset()
+  // сам возвращает элементы к значениям по умолчанию (checked у #all-item)
+  catalogForm.addEventListener('reset', () => {
+    setTimeout(() => onFilterChange(), 0);
+  });
 }

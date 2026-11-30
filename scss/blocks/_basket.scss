@@ -9,13 +9,16 @@
   opacity: 0;
   transform: translateY(-20px);
   pointer-events: none;
-  transition: opacity $transition, transform $transition;
+  visibility: hidden;
+  transition: opacity $transition, transform $transition, visibility 0s linear 0.3s;
   z-index: 10;
 
   &--active {
     opacity: 1;
     transform: translateY(0);
     pointer-events: all;
+    visibility: visible;
+    transition: opacity $transition, transform $transition, visibility 0s linear 0s;
   }
 
   &__empty-block {
@@ -41,6 +44,19 @@
     font-size: 14px;
     font-weight: 500;
     line-height: 16.8px;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16.8px;
+  }
+
+  &__price {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 16.8px;
+    white-space: nowrap;
   }
 
   &__close {

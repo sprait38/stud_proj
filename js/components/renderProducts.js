@@ -1,21 +1,25 @@
+// Сопоставление ключей наличия из data.json с названиями городов
+const CITY_NAMES = {
+  moscow: 'Москва',
+  orenburg: 'Оренбург',
+  saintPetersburg: 'Санкт-Петербург',
+};
+
 export function renderProductCard(product, isSmall = false) {
   const { id, name, price, image, availability } = product;
-  const oldPrice = price.old ? price.old.toLocaleString() : '';
-  const newPrice = price.new.toLocaleString();
+  const oldPrice = price && price.old ? price.old.toLocaleString('ru-RU') : '';
+  const newPrice = price && price.new ? price.new.toLocaleString('ru-RU') : '0';
 
-  const tooltipList = Object.entries(availability)
-    .filter(([_, count]) => count > 0)
+  const tooltipList = Object.entries(availability || {})
+    .filter(([, count]) => count > 0)
     .map(([city, count]) => {
-      const cityName =
-        city === 'moscow' ? 'Москва' :
-        city === 'orenburg' ? 'Оренбург' :
-        city === 'saintPetersburg' ? 'Санкт-Петербург' : city;
+      const cityName = CITY_NAMES[city] || city;
       return `<li class="tooltip__item"><span class="tooltip__text">${cityName}: <span class="tooltip__count">${count}</span></span></li>`;
     })
     .join('');
 
   return `
-    <div class="product-card ${isSmall ? 'product-card--small' : ''}">
+    <div class="product-card${isSmall ? ' product-card--small' : ''}">
       <div class="product-card__visual">
         <img class="product-card__img" src="${image}" height="${isSmall ? '344' : '436'}" width="290" alt="Изображение товара">
         <div class="product-card__more">
@@ -35,7 +39,7 @@ export function renderProductCard(product, isSmall = false) {
         ${oldPrice ? `<span class="product-card__old"><span class="product-card__old-number">${oldPrice}</span><span class="product-card__old-add">₽</span></span>` : ''}
         <span class="product-card__price"><span class="product-card__price-number">${newPrice}</span><span class="product-card__price-add">₽</span></span>
         <div class="product-card__tooltip tooltip" data-id="${id}">
-          <button class="tooltip__btn" aria-label="Показать подсказку">
+          <button class="tooltip__btn" type="button" aria-label="Показать подсказку">
             <svg class="tooltip__icon" width="5" height="10" aria-hidden="true">
               <use xlink:href="images/sprite.svg#icon-i"></use>
             </svg>
@@ -54,10 +58,13 @@ export function renderProducts(products) {
   const catalogList = document.querySelector('.catalog__list');
   if (!catalogList) return;
 
-  if (products.length === 0) {
+  if (!Array.isArray(products) || products.length === 0) {
     catalogList.innerHTML = '<li class="catalog__item">Товары не найдены</li>';
     return;
   }
 
-  catalogList.innerHTML = products.map((p) => renderProductCard(p)).join('');
+  // Карточка оборачивается в <li>, так как .catalog__list — это <ul>
+  catalogList.innerHTML = products
+    .map((product) => `<li class="catalog__item">${renderProductCard(product)}</li>`)
+    .join('');
 }
